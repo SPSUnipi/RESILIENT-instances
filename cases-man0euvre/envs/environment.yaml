@@ -11,9 +11,10 @@
 name: man0euvre-smspp
 channels:
   - conda-forge
+  - bioconda
   - gurobi
 dependencies:
-  - python>=3.11
+  - python=3.12
   - geopandas
   - netcdf4
   - pyyaml
