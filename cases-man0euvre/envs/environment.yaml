@@ -26,5 +26,5 @@ dependencies:
       # with pandas 3, which PyPSA 1.4 requires
       - pypsa @ git+https://github.com/davide-f/PyPSA.git@smspp_optimize_140
       # pySMSpp also gives the templates of the configurations of SMS++
-      - pysmspp @ git+https://github.com/SPSUnipi/pySMSpp.git@d0e5c32ec6e103571e2741479dd3432c399d7887
+      - pysmspp @ git+https://github.com/SPSUnipi/pySMSpp.git@2467ab4df8cac880745b2d046d8fbce1d6b101b4
       - pypsa2smspp @ git+https://github.com/SPSUnipi/pypsa2smspp.git@enable_pandas3
