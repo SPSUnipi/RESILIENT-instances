@@ -119,6 +119,26 @@ if __name__ == "__main__":
     os.chdir(cwd)
     n = g["npypsa"].copy()
 
+    # the notebook writes MinPower of the storages, which the data give in MW,
+    # as p_min_pu, which is per unit of p_nom: it is divided here by MaxPower,
+    # the p_nom of the unit, so that the charge limit of an extendable unit
+    # grows with its capacity as its discharge limit does
+    for table in ("SS", "STS"):
+        data = g[table]
+        if data is None:
+            continue
+        if {"MaxPowerProfile", "MinPowerProfile"} & set(data.columns):
+            raise ValueError(f"the power profiles of {table} are not handled")
+        for (name, zone), row in data.iterrows():
+            unit = f"{name}_{zone}"
+            if unit not in n.storage_units.index:
+                continue
+            if row["MaxPower"] <= 0:
+                raise ValueError(f"{unit} has MaxPower {row['MaxPower']}")
+            n.storage_units.at[unit, "p_min_pu"] = (
+                row["MinPower"] / row["MaxPower"]
+            )
+
     # the stochastic network: the first scenarios of the generator
     scenarios = g["ListScenarios"][: int(case["scenarios"])]
     n.set_scenarios({sc: 1 / len(scenarios) for sc in scenarios})
